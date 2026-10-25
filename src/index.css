@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
+    --font-script: 'Dancing Script', cursive;
+    --font-signature: 'Great Vibes', cursive;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    min-height: 100vh;
+    transition: background 0.6s ease, color 0.4s ease;
+  }
+}
+
+/* Custom romantic typography classes */
+.font-serif-romantic {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-sans-romantic {
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+.font-script-romantic {
+  font-family: 'Dancing Script', cursive;
+}
+
+.font-signature-romantic {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-mono-numbers {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================================
+   BACKGROUND THEME MOODS (Light & Dark)
+   ========================================================================= */
+
+/* 1. Rose & Blossom (Default Dreamy Romantic) */
+html.mood-rose-blush body,
+body {
+  background: 
+    radial-gradient(at 10% 15%, rgba(254, 205, 211, 0.45) 0px, transparent 55%),
+    radial-gradient(at 90% 25%, rgba(243, 232, 255, 0.5) 0px, transparent 55%),
+    radial-gradient(at 50% 85%, rgba(254, 240, 138, 0.25) 0px, transparent 60%),
+    linear-gradient(180deg, #fffcfb 0%, #fff1f4 45%, #faf4ff 100%);
+  background-attachment: fixed;
+}
+
+html.dark.mood-rose-blush body,
+html.dark body {
+  background: 
+    radial-gradient(at 15% 15%, rgba(244, 63, 94, 0.25) 0px, transparent 55%),
+    radial-gradient(at 85% 25%, rgba(168, 85, 247, 0.22) 0px, transparent 55%),
+    radial-gradient(at 50% 80%, rgba(236, 72, 153, 0.2) 0px, transparent 60%),
+    linear-gradient(180deg, #0e0717 0%, #150b24 50%, #0a0512 100%);
+  background-attachment: fixed;
+}
+
+/* 2. Midnight Starlight (Deep Celestial Cosmic) */
+html.mood-midnight-starlight body {
+  background: 
+    radial-gradient(at 20% 15%, rgba(224, 231, 255, 0.5) 0px, transparent 50%),
+    radial-gradient(at 80% 30%, rgba(244, 114, 182, 0.35) 0px, transparent 50%),
+    radial-gradient(at 50% 85%, rgba(199, 210, 254, 0.4) 0px, transparent 60%),
+    linear-gradient(180deg, #f8faff 0%, #f0f3ff 45%, #faf5ff 100%);
+  background-attachment: fixed;
+}
+
+html.dark.mood-midnight-starlight body {
+  background: 
+    radial-gradient(at 15% 15%, rgba(99, 102, 241, 0.25) 0px, transparent 50%),
+    radial-gradient(at 85% 20%, rgba(244, 63, 94, 0.22) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(168, 85, 247, 0.2) 0px, transparent 55%),
+    linear-gradient(180deg, #060412 0%, #0b0722 50%, #05030e 100%);
+  background-attachment: fixed;
+}
+
+/* 3. Golden Sunset (Warm Candlelight & Peach Honey) */
+html.mood-sunset-amber body {
+  background: 
+    radial-gradient(at 15% 15%, rgba(254, 240, 138, 0.45) 0px, transparent 50%),
+    radial-gradient(at 85% 30%, rgba(254, 205, 211, 0.4) 0px, transparent 50%),
+    radial-gradient(at 50% 85%, rgba(253, 186, 116, 0.35) 0px, transparent 60%),
+    linear-gradient(180deg, #fffdf8 0%, #fff4e8 45%, #fff1f2 100%);
+  background-attachment: fixed;
+}
+
+html.dark.mood-sunset-amber body {
+  background: 
+    radial-gradient(at 15% 15%, rgba(245, 158, 11, 0.22) 0px, transparent 50%),
+    radial-gradient(at 85% 25%, rgba(244, 63, 94, 0.2) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(217, 119, 6, 0.18) 0px, transparent 55%),
+    linear-gradient(180deg, #120907 0%, #1c0e14 50%, #0d060a 100%);
+  background-attachment: fixed;
+}
+
+/* 4. Lavender Twilight (Dreamy Orchid & Violet Mist) */
+html.mood-lavender-twilight body {
+  background: 
+    radial-gradient(at 15% 15%, rgba(233, 213, 255, 0.5) 0px, transparent 50%),
+    radial-gradient(at 85% 25%, rgba(244, 114, 182, 0.35) 0px, transparent 50%),
+    radial-gradient(at 50% 85%, rgba(216, 180, 254, 0.4) 0px, transparent 60%),
+    linear-gradient(180deg, #fbf7ff 0%, #f3e8ff 45%, #fff1f6 100%);
+  background-attachment: fixed;
+}
+
+html.dark.mood-lavender-twilight body {
+  background: 
+    radial-gradient(at 15% 15%, rgba(192, 132, 252, 0.22) 0px, transparent 50%),
+    radial-gradient(at 85% 20%, rgba(244, 63, 94, 0.2) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(147, 51, 234, 0.18) 0px, transparent 55%),
+    linear-gradient(180deg, #0d061c 0%, #140828 50%, #080312 100%);
+  background-attachment: fixed;
+}
+
+/* Glassmorphism utility classes */
+.glass-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 30px -5px rgba(244, 63, 94, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.03);
+}
+
+.dark .glass-card {
+  background: rgba(22, 15, 38, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 35px -5px rgba(0, 0, 0, 0.5), 0 0 20px 0 rgba(244, 63, 94, 0.08);
+}
+
+.glass-card-interactive {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+
+.glass-card-interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px -4px rgba(244, 63, 94, 0.16), 0 8px 16px -2px rgba(0, 0, 0, 0.04);
+  border-color: rgba(244, 63, 94, 0.3);
+}
+
+.dark .glass-card-interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px -4px rgba(0, 0, 0, 0.6), 0 0 25px 2px rgba(244, 63, 94, 0.2);
+  border-color: rgba(244, 63, 94, 0.35);
+}
+
+/* Parchment / Letter styling */
+.parchment-paper {
+  background: linear-gradient(135deg, #fffdfa 0%, #faf5ed 50%, #f7efe1 100%);
+  background-image: 
+    radial-gradient(circle at 100% 100%, rgba(244, 63, 94, 0.03) 0%, transparent 60%),
+    linear-gradient(to right, rgba(0,0,0,0.01) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px;
+}
+
+.dark .parchment-paper {
+  background: linear-gradient(135deg, #1e172e 0%, #171224 50%, #120e1d 100%);
+  background-image: 
+    radial-gradient(circle at 100% 100%, rgba(244, 63, 94, 0.08) 0%, transparent 60%),
+    linear-gradient(to right, rgba(255,255,255,0.01) 1px, transparent 1px);
+  background-size: 100% 100%, 20px 20px;
+}
+
+/* Animations */
+@keyframes heartPulse {
+  0% { transform: scale(1); }
+  14% { transform: scale(1.15); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.12); }
+  70% { transform: scale(1); }
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
+}
+
+@keyframes softGlow {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.08); }
+}
+
+.animate-heart-pulse {
+  animation: heartPulse 2.2s infinite ease-in-out;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 5s infinite ease-in-out;
+}
+
+.animate-soft-glow {
+  animation: softGlow 4s infinite ease-in-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 63, 94, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 63, 94, 0.45);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
