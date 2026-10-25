@@ -21,8 +21,8 @@ export const SparkleCursor: React.FC = () => {
   useEffect(() => {
     if (isTouchDevice) return;
 
-    const chars = ['✨', '💖', '⭐', '🌸', '💫'];
-    const colors = ['#f43f5e', '#ec4899', '#f59e0b', '#d946ef', '#fb7185'];
+    const chars = ['✨', '💜', '⭐', '💫', '💖'];
+    const colors = ['#a78bfa', '#c084fc', '#fbbf24', '#f472b6', '#60a5fa'];
     let counter = 0;
     let lastTime = 0;
 

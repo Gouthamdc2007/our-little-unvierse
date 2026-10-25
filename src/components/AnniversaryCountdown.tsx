@@ -31,33 +31,33 @@ export const AnniversaryCountdown: React.FC<AnniversaryCountdownProps> = ({
   };
 
   return (
-    <section id="anniversary" className="py-20 px-4 sm:px-6 lg:px-8 relative">
+    <section id="anniversary" className="py-20 px-4 sm:px-6 lg:px-8 relative section-hidden">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-rose-100/80 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-900/60 mb-3 shadow-xs">
-            <PartyPopper className="w-3.5 h-3.5 text-rose-500" />
-            <span>Special Milestones Ahead 🎂</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-violet-900/40 text-violet-300 border border-violet-500/30 mb-3 shadow-sm">
+            <PartyPopper className="w-3.5 h-3.5 text-violet-400" />
+            <span>Special Milestones Ahead ✨</span>
           </div>
 
-          <h2 className="font-serif-romantic text-3xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-3">
+          <h2 className="font-serif-romantic text-3xl sm:text-5xl font-bold text-galaxy-gradient mb-3">
             Counting Down to Forever
           </h2>
 
-          <p className="text-base sm:text-lg text-rose-800/80 dark:text-rose-200/80 max-w-xl mx-auto">
+          <p className="text-base sm:text-lg text-violet-200/70 max-w-xl mx-auto">
             Every anniversary is another chapter of friendship, love, and laughter.
           </p>
         </div>
 
         {/* Tab Selection */}
         <div className="flex justify-center mb-8">
-          <div className="p-1 rounded-full bg-white/80 dark:bg-[#181329]/80 border border-gray-200 dark:border-gray-800 shadow-sm flex items-center gap-1">
+          <div className="p-1 rounded-full bg-[#0d0a1a]/80 border border-violet-500/20 shadow-sm flex items-center gap-1 flex-wrap justify-center">
             <button
               onClick={() => setSelectedTab('next')}
               className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 selectedTab === 'next'
-                  ? 'bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-sm'
-                  : 'text-gray-600 dark:text-gray-300 hover:text-rose-500'
+                  ? 'bg-gradient-to-r from-violet-600 to-purple-600 text-white shadow-sm'
+                  : 'text-violet-300/70 hover:text-violet-200'
               }`}
             >
               🌟 Next Upcoming
@@ -66,8 +66,8 @@ export const AnniversaryCountdown: React.FC<AnniversaryCountdownProps> = ({
               onClick={() => setSelectedTab('friendship')}
               className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 selectedTab === 'friendship'
-                  ? 'bg-gradient-to-r from-amber-500 to-rose-500 text-white shadow-sm'
-                  : 'text-gray-600 dark:text-gray-300 hover:text-rose-500'
+                  ? 'bg-gradient-to-r from-amber-500 to-violet-600 text-white shadow-sm'
+                  : 'text-violet-300/70 hover:text-violet-200'
               }`}
             >
               🫂 Friendship (Jan 10)
@@ -76,8 +76,8 @@ export const AnniversaryCountdown: React.FC<AnniversaryCountdownProps> = ({
               onClick={() => setSelectedTab('love')}
               className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 selectedTab === 'love'
-                  ? 'bg-gradient-to-r from-rose-600 to-purple-600 text-white shadow-sm'
-                  : 'text-gray-600 dark:text-gray-300 hover:text-rose-500'
+                  ? 'bg-gradient-to-r from-rose-600 to-violet-600 text-white shadow-sm'
+                  : 'text-violet-300/70 hover:text-violet-200'
               }`}
             >
               ❤️ Love Story (Mar 4)
@@ -86,10 +86,16 @@ export const AnniversaryCountdown: React.FC<AnniversaryCountdownProps> = ({
         </div>
 
         {/* Main Countdown Display Card */}
-        <div className="glass-card rounded-3xl p-6 sm:p-10 shadow-xl border border-white/80 dark:border-white/10 relative overflow-hidden">
+        <div className="glass-card rounded-3xl p-6 sm:p-10 shadow-xl border border-violet-500/20 relative overflow-hidden">
+          {/* Ambient glow */}
+          <div className="absolute inset-0 pointer-events-none">
+            <div className="absolute top-0 right-0 w-48 h-48 bg-violet-600/10 rounded-full blur-3xl" />
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-pink-600/10 rounded-full blur-3xl" />
+          </div>
+
           {activeAnniversary.isToday ? (
             /* Celebratory Banner when Today is the Anniversary! */
-            <div className="p-8 text-center rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-purple-500 text-white shadow-lg animate-pulse">
+            <div className="p-8 text-center rounded-2xl bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600 text-white shadow-lg animate-pulse">
               <PartyPopper className="w-12 h-12 mx-auto mb-3 animate-bounce" />
               <h3 className="font-serif-romantic text-3xl sm:text-4xl font-bold mb-2">
                 🎉 Happy {getOrdinal(activeAnniversary.anniversaryYearCount)} Anniversary! 🎉
@@ -101,21 +107,21 @@ export const AnniversaryCountdown: React.FC<AnniversaryCountdownProps> = ({
           ) : (
             <>
               {/* Target info */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 pb-6 border-b border-gray-100 dark:border-gray-800">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 pb-6 border-b border-violet-500/20">
                 <div className="text-center sm:text-left">
-                  <span className="text-xs font-bold uppercase tracking-wider text-rose-500 flex items-center justify-center sm:justify-start gap-1.5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-violet-400 flex items-center justify-center sm:justify-start gap-1.5">
                     <Sparkles className="w-4 h-4" />
                     <span>
                       {getOrdinal(activeAnniversary.anniversaryYearCount)} {activeAnniversary.title}
                     </span>
                   </span>
-                  <h3 className="font-serif-romantic text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mt-1">
+                  <h3 className="font-serif-romantic text-2xl sm:text-3xl font-bold text-white mt-1">
                     {formatFriendlyDate(activeAnniversary.nextDate)}
                   </h3>
                 </div>
 
-                <div className="px-4 py-2 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900/50 flex items-center gap-2 text-rose-700 dark:text-rose-300">
-                  <CalendarHeart className="w-5 h-5 text-rose-500" />
+                <div className="px-4 py-2 rounded-2xl bg-violet-900/40 border border-violet-500/25 flex items-center gap-2 text-violet-300">
+                  <CalendarHeart className="w-5 h-5 text-violet-400" />
                   <span className="text-xs sm:text-sm font-semibold">
                     {activeAnniversary.daysRemaining} days to celebrate
                   </span>
@@ -132,20 +138,20 @@ export const AnniversaryCountdown: React.FC<AnniversaryCountdownProps> = ({
                 ].map((unit, i) => (
                   <div
                     key={i}
-                    className="p-4 sm:p-6 rounded-2xl bg-white/70 dark:bg-[#1a1330]/75 border border-rose-100 dark:border-rose-900/40 text-center shadow-xs"
+                    className="p-4 sm:p-6 rounded-2xl bg-[#0d0a1a]/60 border border-violet-500/15 text-center shadow-sm"
                   >
-                    <span className="font-mono-numbers text-3xl sm:text-5xl font-bold bg-gradient-to-b from-gray-900 via-rose-900 to-purple-900 dark:from-white dark:via-rose-200 dark:to-purple-200 bg-clip-text text-transparent">
+                    <span className="font-mono-numbers text-3xl sm:text-5xl font-bold text-galaxy-gradient">
                       {unit.val}
                     </span>
-                    <span className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mt-2">
+                    <span className="block text-xs font-semibold text-violet-300/60 uppercase tracking-wider mt-2">
                       {unit.label}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="text-center text-xs sm:text-sm text-gray-500 dark:text-gray-400 flex items-center justify-center gap-1.5">
-                <Clock className="w-4 h-4 text-rose-500" />
+              <div className="text-center text-xs sm:text-sm text-violet-300/50 flex items-center justify-center gap-1.5">
+                <Clock className="w-4 h-4 text-violet-400" />
                 <span>Automatically updates for next year once this date arrives.</span>
               </div>
             </>

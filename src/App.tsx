@@ -14,15 +14,12 @@ import { SurpriseModal } from './components/SurpriseModal';
 import { MusicPlayer } from './components/MusicPlayer';
 import { Footer } from './components/Footer';
 import { SparkleCursor } from './components/SparkleCursor';
-import { FloatingHeartsBackground } from './components/FloatingHeartsBackground';
+import { GalaxyBackground } from './components/GalaxyBackground';
+import { ConstellationLayer } from './components/ConstellationLayer';
+import { GalacticReveal } from './components/GalacticReveal';
 
 export function App() {
-  const {
-    theme,
-    toggleTheme,
-    backgroundMood,
-    cycleBackgroundMood,
-  } = useTheme();
+  const { isDark, toggleTheme } = useTheme();
 
   const {
     friendshipElapsed,
@@ -50,21 +47,26 @@ export function App() {
   } = useAudioPlayer();
 
   const [isSurpriseOpen, setIsSurpriseOpen] = useState(false);
+  const [discoveredCount, setDiscoveredCount] = useState(0);
 
   return (
-    <div className="relative min-h-screen selection:bg-rose-500/20 selection:text-rose-600 dark:selection:text-rose-300">
-      {/* Background Animated Floating Hearts & Stars */}
-      <FloatingHeartsBackground />
+    <div className="relative min-h-screen selection:bg-violet-500/20 selection:text-violet-200">
+      {/* Galaxy Animated Starfield Background */}
+      <GalaxyBackground />
+
+      {/* Interactive Constellation Layer (fixed overlay) */}
+      <ConstellationLayer
+        discoveredCount={discoveredCount}
+        onDiscover={() => setDiscoveredCount((v) => v + 1)}
+      />
 
       {/* Desktop Sparkle Trail Cursor */}
       <SparkleCursor />
 
       {/* Navigation Bar */}
       <Navbar
-        theme={theme}
+        isDark={isDark}
         toggleTheme={toggleTheme}
-        backgroundMood={backgroundMood}
-        cycleBackgroundMood={cycleBackgroundMood}
         isPlayingMusic={isPlaying}
         toggleMusic={togglePlay}
         onOpenSurprise={() => setIsSurpriseOpen(true)}
@@ -78,24 +80,27 @@ export function App() {
           onOpenSurprise={() => setIsSurpriseOpen(true)}
         />
 
-        {/* Section 4: Friendship Counter */}
+        {/* Friendship Counter */}
         <FriendshipSection friendshipElapsed={friendshipElapsed} />
 
-        {/* Section 5: Love Counter */}
+        {/* Love Counter */}
         <LoveSection loveElapsed={loveElapsed} />
 
-        {/* Section 10: Special Date Anniversaries */}
+        {/* Special Date Anniversaries */}
         <AnniversaryCountdown
           upcomingAnniversary={upcomingAnniversary}
           friendshipAnniversary={friendshipAnniversary}
           loveAnniversary={loveAnniversary}
         />
 
-        {/* Section 6: Our Relationship Timeline */}
+        {/* Relationship Timeline */}
         <Timeline />
 
-        {/* Section 8: Personal Love Letter */}
+        {/* Personal Love Letter */}
         <LoveLetter />
+
+        {/* Galactic Reveal — Final Section */}
+        <GalacticReveal />
       </main>
 
       {/* Footer */}
@@ -122,7 +127,7 @@ export function App() {
         isSynthesizerFallback={isSynthesizerFallback}
       />
 
-      {/* Section 9: Interactive Surprise Modal */}
+      {/* Interactive Surprise Modal */}
       <SurpriseModal
         isOpen={isSurpriseOpen}
         onClose={() => setIsSurpriseOpen(false)}

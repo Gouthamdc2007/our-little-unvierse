@@ -5,7 +5,7 @@ import {
   calculateUpcomingAnniversary,
   padZero,
   formatFriendlyDate,
-} from './dateCalculations';
+} from './dateCalculations.ts';
 
 function runTests() {
   console.log('🧪 Starting Date & Counter Accuracy Test Suite...\n');

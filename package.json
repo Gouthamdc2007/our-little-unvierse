@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "test": "npx tsx src/utils/dateCalculations.test.ts",
+    "test": "node src/utils/dateCalculations.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {

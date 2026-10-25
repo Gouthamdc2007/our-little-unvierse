@@ -17,51 +17,20 @@ export const SurpriseModal: React.FC<SurpriseModalProps> = ({ isOpen, onClose })
     onClose();
   }, [onClose]);
 
-  // Handle escape key
   useEffect(() => {
     if (!isOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        handleClose();
-      }
-    };
-
+    const handleKeyDown = (e: KeyboardEvent) => { if (e.key === 'Escape') handleClose(); };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, handleClose]);
 
   const triggerConfetti = () => {
     try {
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReducedMotion) return;
-
-      const count = 200;
-      const defaults = {
-        origin: { y: 0.7 },
-        colors: ['#f43f5e', '#ec4899', '#f59e0b', '#d946ef', '#ffffff'],
-      };
-
-      confetti({
-        ...defaults,
-        particleCount: Math.floor(count * 0.5),
-        spread: 60,
-      });
-      confetti({
-        ...defaults,
-        particleCount: Math.floor(count * 0.3),
-        spread: 100,
-      });
-      confetti({
-        ...defaults,
-        particleCount: Math.floor(count * 0.2),
-        spread: 140,
-        decay: 0.91,
-        scalar: 0.8,
-      });
-    } catch {
-      // Confetti fallback
-    }
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const colors = ['#a78bfa', '#f0abfc', '#fbbf24', '#fb7185', '#ffffff'];
+      confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 }, colors });
+      setTimeout(() => confetti({ particleCount: 60, spread: 120, origin: { y: 0.5 }, colors }), 500);
+    } catch { /* ignore */ }
   };
 
   const handleOpen = () => {
@@ -79,100 +48,105 @@ export const SurpriseModal: React.FC<SurpriseModalProps> = ({ isOpen, onClose })
       aria-modal="true"
       aria-label="A Romantic Surprise"
     >
-      {/* Modal Container */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative max-w-lg w-full glass-card rounded-3xl p-6 sm:p-10 shadow-2xl border border-rose-200/60 dark:border-rose-900/40 text-center overflow-hidden"
+        className="relative max-w-lg w-full glass-card rounded-3xl p-6 sm:p-10 shadow-2xl
+          border border-violet-400/30 text-center overflow-hidden
+          shadow-[0_0_60px_rgba(109,40,217,0.3)]"
       >
-        {/* Close Button */}
         <button
           onClick={handleClose}
-          className="absolute top-4 right-4 p-2 rounded-full text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"
+          className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           aria-label="Close surprise modal"
         >
           <X className="w-5 h-5" />
         </button>
 
-        {/* Ambient Glows */}
-        <div className="absolute -top-12 -left-12 w-48 h-48 bg-rose-400/20 rounded-full blur-2xl pointer-events-none" />
-        <div className="absolute -bottom-12 -right-12 w-48 h-48 bg-purple-400/20 rounded-full blur-2xl pointer-events-none" />
+        {/* Ambient galaxy glows */}
+        <div className="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-violet-600/20 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-pink-600/20 blur-3xl pointer-events-none" />
 
         {!isRevealed ? (
-          /* Step 1: Teaser Phase with Animated Gift Box */
           <div className="py-4">
-            <div className="relative w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-6">
-              <div className="absolute inset-0 bg-rose-500/25 rounded-full blur-xl animate-pulse" />
-              <div className="relative w-full h-full rounded-3xl bg-gradient-to-tr from-rose-500 via-pink-500 to-purple-600 flex items-center justify-center shadow-xl shadow-rose-500/30 animate-gentle-float">
+            {/* Animated gift */}
+            <div className="relative w-28 h-28 mx-auto mb-6">
+              <div className="absolute inset-0 rounded-full bg-violet-500/30 blur-xl animate-pulse" />
+              <div className="relative w-full h-full rounded-3xl
+                bg-gradient-to-tr from-violet-600 via-purple-500 to-pink-500
+                flex items-center justify-center shadow-xl shadow-violet-700/40 animate-float3d">
                 <Gift className="w-12 h-12 text-white animate-bounce" />
                 <Sparkles className="absolute -top-2 -right-2 w-6 h-6 text-amber-300 animate-spin" style={{ animationDuration: '4s' }} />
               </div>
             </div>
 
-            <h3 className="font-serif-romantic text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-3">
+            <h3 className="font-serif-romantic text-2xl sm:text-3xl font-bold text-white mb-3">
               A Special Surprise
             </h3>
-
-            <p className="text-base sm:text-lg text-gray-600 dark:text-gray-300 font-serif-romantic italic mb-8 max-w-sm mx-auto">
+            <p className="text-base sm:text-lg text-violet-300/90 font-serif-romantic italic mb-8 max-w-sm mx-auto">
               "{surprise.teaserQuestion}"
             </p>
 
             <button
               onClick={handleOpen}
-              className="px-8 py-3.5 rounded-full font-semibold text-white bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600 hover:from-rose-600 hover:to-purple-700 shadow-lg shadow-rose-500/30 hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 mx-auto cursor-pointer"
+              className="px-8 py-3.5 rounded-full font-semibold text-white
+                bg-gradient-to-r from-violet-600 via-purple-600 to-pink-600
+                hover:from-violet-500 hover:to-pink-500
+                shadow-lg shadow-violet-700/40 hover:scale-105 active:scale-95
+                transition-all flex items-center justify-center gap-2 mx-auto cursor-pointer"
             >
               <PartyPopper className="w-4 h-4" />
               <span>{surprise.openButtonText}</span>
             </button>
           </div>
         ) : (
-          /* Step 2: Revealed Romantic Celebration */
           <div className="py-2 animate-fade-in">
-            {/* Celebration Icon */}
-            <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-rose-500 to-pink-500 mx-auto flex items-center justify-center shadow-lg shadow-rose-500/30 mb-5 animate-heart-pulse">
+            <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-violet-600 to-pink-500
+              mx-auto flex items-center justify-center
+              shadow-[0_0_30px_rgba(139,92,246,0.7)] mb-5 animate-cosmic-pulse">
               <Heart className="w-8 h-8 text-white fill-white" />
             </div>
 
-            <h3 className="font-serif-romantic text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-2">
+            <h3 className="font-serif-romantic text-2xl sm:text-3xl font-bold text-white mb-2">
               {surprise.modalTitle}
             </h3>
 
-            {/* Compliments List */}
             <div className="my-6 space-y-3 text-left">
               {surprise.compliments.map((comp, idx) => (
                 <div
                   key={idx}
-                  className="p-3.5 rounded-2xl bg-white/70 dark:bg-[#1f1738]/80 border border-rose-100 dark:border-rose-900/40 flex items-start gap-3 shadow-xs"
+                  className="p-3.5 rounded-2xl bg-white/5 border border-violet-400/20
+                    flex items-start gap-3 shadow-xs"
                 >
                   <Star className="w-4 h-4 text-amber-400 shrink-0 mt-0.5 fill-amber-400" />
-                  <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-200 font-medium">
-                    {comp}
-                  </p>
+                  <p className="text-xs sm:text-sm text-slate-200 font-medium">{comp}</p>
                 </div>
               ))}
             </div>
 
-            {/* Final Highlighted Quote */}
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-rose-500/10 via-pink-500/10 to-purple-500/10 border border-rose-300/40 dark:border-rose-500/30 mb-6">
-              <p className="font-serif-romantic text-lg sm:text-xl font-bold bg-gradient-to-r from-rose-600 to-purple-600 dark:from-rose-400 dark:to-purple-300 bg-clip-text text-transparent">
+            <div className="p-4 rounded-2xl bg-violet-950/60 border border-violet-400/20 mb-6">
+              <p className="font-serif-romantic text-lg sm:text-xl font-bold text-galaxy-gradient">
                 "{surprise.finalQuote}"
               </p>
             </div>
 
-            {/* Action Buttons */}
             <div className="flex items-center justify-center gap-3">
               <button
                 onClick={triggerConfetti}
-                className="px-5 py-2.5 rounded-full text-xs font-semibold text-rose-700 dark:text-rose-300 bg-rose-100 dark:bg-rose-950/70 hover:bg-rose-200 transition-colors cursor-pointer flex items-center gap-1.5"
+                className="px-5 py-2.5 rounded-full text-xs font-semibold
+                  text-violet-300 bg-violet-950/60 border border-violet-400/30
+                  hover:bg-violet-900/60 transition-colors cursor-pointer flex items-center gap-1.5"
               >
-                <Sparkles className="w-3.5 h-3.5 text-rose-500" />
-                <span>More Confetti! 🎉</span>
+                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <span>More Stars! ✨</span>
               </button>
-
               <button
                 onClick={handleClose}
-                className="px-6 py-2.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 transition-colors shadow-sm cursor-pointer"
+                className="px-6 py-2.5 rounded-full text-xs font-semibold text-white
+                  bg-gradient-to-r from-violet-600 to-pink-600
+                  hover:from-violet-500 hover:to-pink-500
+                  transition-colors shadow-sm cursor-pointer"
               >
-                Close With Love ❤️
+                Close With Love 💜
               </button>
             </div>
           </div>
